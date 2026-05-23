@@ -39,6 +39,8 @@ jq -s '.[0] as $e | .[1] as $n | $e * { "hooks": (($e.hooks // {}) as $eh | ($n.
 | 9 | `PostToolUse` | `Edit|Write` | **console.log detector** | POSIX |
 | 10 | `PostToolUse` | `Edit|Write` | **TypeScript checker** | POSIX; needs tsc |
 | 11 | `Stop` | _(any)_ | **Session metrics** | POSIX |
+| 12 | `UserPromptSubmit` | _(any)_ | **Prompt audit log** — appends length + first 120 chars of each user prompt to `~/.claude/audit-logs/prompts-YYYY-MM-DD.log` | POSIX; needs jq |
+| 13 | `Notification` | _(any)_ | **Desktop notification** when Claude needs user input (e.g., permission prompt). Mac: `osascript`. Linux: `notify-send`. | POSIX |
 
 ---
 

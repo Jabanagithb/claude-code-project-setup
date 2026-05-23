@@ -1,0 +1,72 @@
+{
+  "_comment": "Curated .mcp.json for new projects. Copy to .mcp.json in project root and prune to needs. Uncomment servers as you need them. NEVER commit real tokens — use environment variables. See ~/.claude/rules/24-mcp-curation.md for the full guide.",
+
+  "mcpServers": {
+
+    "filesystem": {
+      "_comment": "Read-only access to specified directories. Add paths under args.",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/${USER}/projects"
+      ]
+    },
+
+    "playwright": {
+      "_comment": "Browser automation for rule 11 visual UI verification. Headless by default.",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ]
+    },
+
+    "github": {
+      "_comment": "PR review, issue triage, repo introspection. Requires GITHUB_TOKEN with `repo`, `read:org`, `workflow` scopes.",
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      }
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // Below: opt-in servers (uncomment as needed)
+    // ─────────────────────────────────────────────────────────────
+
+    // ,"sentry": {
+    //   "_comment": "Error tracking. Read-only by default. Requires SENTRY_AUTH_TOKEN.",
+    //   "type": "stdio",
+    //   "command": "npx",
+    //   "args": ["-y", "@sentry/mcp-server"],
+    //   "env": {
+    //     "SENTRY_AUTH_TOKEN": "${SENTRY_AUTH_TOKEN}",
+    //     "SENTRY_ORG": "${SENTRY_ORG}"
+    //   }
+    // }
+
+    // ,"postgres": {
+    //   "_comment": "READ-ONLY PostgreSQL introspection. Never grant write access via MCP.",
+    //   "type": "stdio",
+    //   "command": "npx",
+    //   "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL_READONLY}"]
+    // }
+
+    // ,"supabase": {
+    //   "_comment": "Supabase project access. Read-only key recommended.",
+    //   "type": "stdio",
+    //   "command": "npx",
+    //   "args": ["-y", "@supabase/mcp-server-supabase@latest"],
+    //   "env": {
+    //     "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
+    //   }
+    // }
+  }
+}

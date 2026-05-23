@@ -104,6 +104,28 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "LOGDIR=\"$HOME/.claude/audit-logs\"; mkdir -p \"$LOGDIR\"; PROMPT=$(cat | jq -r '.user_prompt // empty' 2>/dev/null | head -c 500); if [ -n \"$PROMPT\" ]; then printf '[%s] PROMPT_LEN=%d FIRST=%s\\n' \"$(date '+%Y-%m-%d %H:%M:%S')\" \"${#PROMPT}\" \"$(echo \"$PROMPT\" | head -c 120 | tr '\\n' ' ')\" >> \"$LOGDIR/prompts-$(date '+%Y-%m-%d').log\" 2>/dev/null || true; fi"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "MSG=$(cat | jq -r '.message // \"Claude Code needs your attention\"' 2>/dev/null); case \"$(uname -s)\" in Darwin) osascript -e \"display notification \\\"$MSG\\\" with title \\\"Claude Code\\\" sound name \\\"Submarine\\\"\" 2>/dev/null || true ;; Linux) command -v notify-send >/dev/null 2>&1 && notify-send 'Claude Code' \"$MSG\" 2>/dev/null || true ;; esac"
+          }
+        ]
+      }
     ]
   }
 }

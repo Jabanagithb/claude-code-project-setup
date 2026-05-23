@@ -80,6 +80,16 @@ Rules that govern how Claude remembers context across sessions and manages the c
 | `05-session-management.md` | Also in Layer 1 — listed here because it governs session lifecycle |
 | `12-memory.md` | Handoff notes, ADR format, context compaction strategy |
 
+### Layer 7 — 2026 Ecosystem (NEW)
+
+Rules covering the Claude Code 2026 extension mechanisms (skills, subagents, plugins, MCP servers) and the built-in memory tool. These were added in v1.0 of `claude-code-project-setup`.
+
+| File | Scope |
+|------|-------|
+| `22-memory-discipline.md` | Memory tool patterns: one-fact-per-file, MEMORY.md index, what to save vs not, 200-entry cleanup threshold |
+| `23-plugin-skill-discipline.md` | Decision tree for rule vs slash command vs skill vs subagent vs hook vs output style. Common mistakes catalog. |
+| `24-mcp-curation.md` | Which MCP servers are worth installing; three scopes (user/project/local); auth patterns; the `additionalDirectories` permission key; strict-mode for CI. |
+
 ---
 
 ## Why the Intentional Redundancy
@@ -154,8 +164,8 @@ with `CLAUDE.md`, `CLAUDE.md` wins — it is the user's personal override layer.
 
 ## Adding a New Rule
 
-1. Determine the highest current `NN` (currently `21`).
-2. Create `rules/22-your-rule-name.md`.
+1. Determine the highest current `NN` (currently `24`).
+2. Create `rules/25-your-rule-name.md`.
 3. Follow the idiom: short intro → mandatory rules → examples → what-not-to-do.
 4. Add it to the appropriate layer table in this index.
 5. Update `CHANGELOG.md` under `[Unreleased]`.
