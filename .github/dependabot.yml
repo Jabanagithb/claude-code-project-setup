@@ -1,0 +1,28 @@
+# Dependabot v2 config — v0.4.0
+#
+# As of v0.4, `bootstrap-templates/` was moved to `archive/bootstrap-templates/`
+# because templates are ARCHETYPES (copy-once reference scaffolds), not live
+# code. Updating their pinned deps helps nobody: consumers who copied last month
+# already have the old versions; consumers who copy tomorrow get whatever is
+# latest from the upstream community scaffolder (`create-next-app`, etc.) that
+# /project-setup now delegates to.
+#
+# Therefore Dependabot only watches:
+#   1. GitHub Actions at the repo root
+#   2. No language ecosystems — the repo itself has no runtime JS/Python deps
+#
+# Archived templates under archive/** are explicitly EXCLUDED per the
+# exclude-paths feature GitHub shipped in August 2025.
+
+version: 2
+updates:
+  # GitHub Actions used by this repo's own CI workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+    # Archived directories are out of scope for automated PRs
+    exclude-paths:
+      - "archive/**"

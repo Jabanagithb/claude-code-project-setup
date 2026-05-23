@@ -1,0 +1,38 @@
+{
+  "name": "claude-code-project-setup",
+  "displayName": "Claude Code Project Setup",
+  "description": "A complete project bootstrapping layer for Claude Code (May 2026). Ships a /project-setup slash command, 24 production rules, 5 pre-configured subagents, 4 auto-triggered skills, 11 baseline hooks (+ 20 reference hooks), a non-technical-user output style, a customizable statusline, and curated MCP server templates. Works for new and existing projects.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Lasha Maisuradze",
+    "url": "https://github.com/Jabanagithb"
+  },
+  "homepage": "https://github.com/Jabanagithb/claude-code-project-setup",
+  "repository": "https://github.com/Jabanagithb/claude-code-project-setup",
+  "license": "MIT",
+  "keywords": [
+    "setup",
+    "scaffold",
+    "bootstrap",
+    "security",
+    "owasp",
+    "testing",
+    "ci",
+    "non-technical",
+    "production"
+  ],
+  "components": {
+    "commands": "commands/",
+    "agents": "agents/",
+    "skills": "skills/",
+    "hooks": "hooks/settings-hooks.json",
+    "outputStyles": "output-styles/",
+    "rules": "rules/"
+  },
+  "minClaudeCodeVersion": "2.0.0",
+  "platforms": [
+    "darwin",
+    "linux",
+    "win32"
+  ]
+}
