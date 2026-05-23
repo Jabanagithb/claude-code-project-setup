@@ -3,7 +3,7 @@ name: Bug report
 about: Something is broken or behaving unexpectedly
 title: "[BUG] "
 labels: bug
-assignees: tornikebolokadze1-cyber
+assignees: Jabanagithb
 ---
 
 ## Describe the bug
@@ -29,7 +29,7 @@ assignees: tornikebolokadze1-cyber
 - OS: <!-- e.g. macOS 14, Ubuntu 22.04, Windows 11 -->
 - Shell: <!-- e.g. bash, zsh, Git Bash -->
 - Claude Code version: <!-- run `claude --version` -->
-- Template affected (if any): <!-- e.g. nextjs-webapp, fastapi-backend -->
+- Component affected (if any): <!-- e.g. rules/01, agents/security-auditor, hooks/settings-hooks.json, install.sh -->
 
 ## Relevant output / error messages
 

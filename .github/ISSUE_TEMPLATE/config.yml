@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Questions & Discussions
-    url: https://github.com/tornikebolokadze1-cyber/claude-code-setup/discussions
+    url: https://github.com/Jabanagithb/claude-code-project-setup/discussions
     about: Ask questions or share ideas in Discussions instead of opening a blank issue.
+  - name: Upstream (claude-code-setup v0.4)
+    url: https://github.com/tornikebolokadze1-cyber/claude-code-setup
+    about: This repo was forked from claude-code-setup v0.4.1 (April 2026). For questions about the v0.4 line, see upstream.
